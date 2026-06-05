@@ -1,0 +1,121 @@
+/* Editorial Control Plane — TanStack table layout (no horizontal scroll) */
+
+.editorial-surface {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.editorial-table-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--editorial-border, rgba(97, 197, 195, 0.18));
+}
+
+.editorial-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.editorial-table th,
+.editorial-table td {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.editorial-table th {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.editorial-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.editorial-table .col-resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.editorial-table .col-resizer:hover,
+.editorial-table .col-resizer.is-resizing {
+  background: rgba(245, 138, 36, 0.45);
+}
+
+.editorial-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.editorial-form-full {
+  grid-column: 1 / -1;
+}
+
+.editorial-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 138, 36, 0.25);
+  border-radius: 99px;
+}
+
+@keyframes editorial-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorial-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.editorial-page {
+  animation: editorial-fade-up 0.35s ease;
+}
+
+.editorial-tiptap-body .ProseMirror {
+  outline: none;
+  min-height: 180px;
+}
+
+.editorial-tiptap-body .ProseMirror p {
+  margin: 0 0 0.75em;
+}
+
+.editorial-tiptap-body .ProseMirror p.is-editor-empty:first-child::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

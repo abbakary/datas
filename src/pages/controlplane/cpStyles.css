@@ -1,0 +1,170 @@
+/* Control Plane — form controls must stay interactive in light & dark themes */
+
+.cp-surface {
+  min-height: 100%;
+}
+
+.cp-surface h1,
+.cp-surface h2,
+.cp-surface h3,
+.cp-surface h4 {
+  color: inherit;
+}
+
+/* ── Interactive form controls (explicit — not placeholder-only) ── */
+.cp-surface .cp-control {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.45;
+  border-radius: 10px;
+  border: 1px solid #94a3b8;
+  outline: none;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  cursor: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cp-surface select.cp-control {
+  cursor: pointer;
+}
+
+.cp-surface .cp-control:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.28);
+}
+
+.cp-surface .cp-control--error {
+  border-color: #dc2626 !important;
+}
+
+.cp-surface .cp-control--disabled {
+  cursor: not-allowed !important;
+  opacity: 0.85 !important;
+}
+
+/* Light theme */
+[data-theme="light"] .cp-surface {
+  color: #0f172a;
+  color-scheme: light;
+}
+
+[data-theme="light"] .cp-surface .cp-control {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #0d9488 !important;
+  border-color: #94a3b8 !important;
+}
+
+[data-theme="light"] .cp-surface .cp-control::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+
+[data-theme="light"] .cp-surface .cp-control--disabled {
+  background-color: #f1f5f9 !important;
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+}
+
+[data-theme="light"] .cp-surface select.cp-control option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* Dark theme */
+[data-theme="dark"] .cp-surface {
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .cp-surface .cp-control {
+  background-color: #0f1724 !important;
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #61c5c3 !important;
+  border-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+[data-theme="dark"] .cp-surface .cp-control::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+  -webkit-text-fill-color: #64748b !important;
+}
+
+[data-theme="dark"] .cp-surface .cp-control--disabled {
+  background-color: #0a0f16 !important;
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .cp-surface select.cp-control option {
+  background: #0d1117;
+  color: #f1f5f9;
+}
+
+/* Read-only detail blocks (not inputs) */
+.cp-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.cp-detail-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cp-detail-border, #e2e8f0);
+  background: var(--cp-detail-bg, #f8fafc);
+}
+
+[data-theme="dark"] .cp-surface .cp-detail-item {
+  --cp-detail-border: rgba(148, 163, 184, 0.2);
+  --cp-detail-bg: rgba(15, 23, 36, 0.6);
+}
+
+[data-theme="light"] .cp-surface .cp-detail-item {
+  --cp-detail-border: #e2e8f0;
+  --cp-detail-bg: #f8fafc;
+}
+
+.cp-detail-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.cp-detail-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  word-break: break-word;
+}
+
+.cp-search-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: auto !important;
+}
+
+[data-theme="light"] .cp-surface .cp-search-input {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+[data-theme="dark"] .cp-surface .cp-search-input {
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+}
